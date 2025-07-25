@@ -1,15 +1,62 @@
 @echo off
 setlocal enabledelayedexpansion
 
-:: Parse command line arguments
+:: Store the directory of this script for consistent path resolution
+set "SCRIPT_BASE_DIR=%~dp0"
+
+:: Initialize variables
 set "SKIP_ANIMATIONS="
 set "SKIP_MODELS="
-if "%~1"=="--skip-animations" (
+set "ONLY_CHARACTER="
+set "BLEND_ONLY="
+set "ISO_PATH="
+
+:: Parse command line arguments
+:parse_args
+if "%~1"=="" goto :done_parsing
+
+if /i "%~1"=="--skip-animations" (
     set "SKIP_ANIMATIONS=1"
     shift
-) else if "%~2"=="--skip-animations" (
-    set "SKIP_ANIMATIONS=1"
+    goto :parse_args
 )
+
+if /i "%~1"=="--skip-models" (
+    set "SKIP_MODELS=1"
+    shift
+    goto :parse_args
+)
+
+if /i "%~1"=="--character" (
+    if "%~2"=="" (
+        echo Error: --character option requires a character name
+        pause
+        exit /b 1
+    )
+    set "ONLY_CHARACTER=%~2"
+    shift
+    shift
+    goto :parse_args
+)
+
+if /i "%~1"=="--blend-only" (
+    set "BLEND_ONLY=1"
+    shift
+    goto :parse_args
+)
+
+:: If we get here, assume it's the ISO path
+if "%ISO_PATH%"=="" (
+    set "ISO_PATH=%~1"
+    shift
+    goto :parse_args
+) else (
+    echo Error: Unexpected argument: %~1
+    echo.
+    goto :show_usage
+)
+
+:done_parsing
 
 if "%~1"=="--skip-models" (
     set "SKIP_MODELS=1"
@@ -18,19 +65,35 @@ if "%~1"=="--skip-models" (
     set "SKIP_MODELS=1"
 )
 
-:: Check if a file was dropped onto this batch file after argument processing
-if "%~1"=="" (
-    echo Please drag and drop an ISO file onto this batch file.
+:: Print parsed arguments for debugging
+echo.
+echo === Parsed Arguments ===
+echo ISO_PATH: %ISO_PATH%
+echo SKIP_ANIMATIONS: %SKIP_ANIMATIONS%
+echo SKIP_MODELS: %SKIP_MODELS%
+echo ONLY_CHARACTER: %ONLY_CHARACTER%
+echo BLEND_ONLY: %BLEND_ONLY%
+echo ========================
+echo.
+
+:: Check if a file was provided
+if "%ISO_PATH%"=="" (
+    :show_usage
+    echo Please provide an ISO file path.
+    echo.
+    echo Usage: %~nx0 [options] path_to_iso.iso
     echo.
     echo Available options:
     echo --skip-animations    Skip animation extraction and go straight to final export
     echo --skip-models        Skip model extraction but still process animations
+    echo --character NAME     Process only the specified character
+    echo --blend-only         Only process final blend export step
     pause
     exit /b 1
 )
 
 :: Set the export path first to check if files exist
-set "export_path=%~dp0iso-export\exported"
+set "export_path=%SCRIPT_BASE_DIR%iso-export\exported"
 
 :: Check if export directory already has files
 set "files_exist="
@@ -42,13 +105,14 @@ if defined file_count if %file_count% gtr 1000 (
     goto :skip_iso_export
 )
 
-:: Get the full path of the dropped file
-set "iso_path=%~1"
+:: Get the full path of the provided file
+set "iso_path=%ISO_PATH%"
 
-:: Check if the dropped file has .iso extension
-if /i not "%~x1"==".iso" (
-    echo Error: The dropped file is not an ISO file.
-    echo Please drop a valid .iso file.
+:: Check if the file has .iso extension
+set "ext=%iso_path:~-4%"
+if /i not "%ext%"==".iso" (
+    echo Error: The provided file is not an ISO file: %iso_path%
+    echo Please provide a valid .iso file.
     pause
     exit /b 1
 )
@@ -66,7 +130,7 @@ echo To directory: %export_path%
 echo.
 
 :: Call the export script
-call "%~dp0iso-export\app\run_export.bat" "%iso_path%" "%export_path%"
+call "%SCRIPT_BASE_DIR%iso-export\app\run_export.bat" "%iso_path%" "%export_path%"
 
 :: Check if the export was successful
 if %errorlevel% neq 0 (
@@ -82,6 +146,7 @@ echo Export completed successfully!
 :skip_iso_export
 echo.
 echo Starting HSD character exports...
+if defined ONLY_CHARACTER echo Only processing character: %ONLY_CHARACTER%
 echo.
 
 :: Create a temporary batch file to process the JSON
@@ -104,7 +169,7 @@ set "base_file="
 set "animation_file="
 set "character_list="
 
-for /f "usebackq delims=" %%i in ("%~dp0dat_file_mappings.json") do (
+for /f "usebackq delims=" %%i in ("%SCRIPT_BASE_DIR%dat_file_mappings.json") do (
     call :parse_json_line "%%i"
 )
 
@@ -114,6 +179,7 @@ if defined character_list (
     echo Starting final model exports...
     if defined SKIP_ANIMATIONS echo (With --skip-animations flag)
     if defined SKIP_MODELS echo (With --skip-models flag)
+    if defined ONLY_CHARACTER echo (Only processing character: %ONLY_CHARACTER%)
     echo.
     echo Character list: %character_list%
     echo.
@@ -121,7 +187,23 @@ if defined character_list (
     :: Use a simple approach to process each character
     call :process_all_characters
     
-    echo All final model exports completed!
+    if defined ONLY_CHARACTER (
+        echo Single character export complete: %ONLY_CHARACTER%
+    ) else (
+        echo All final model exports completed!
+    )
+    
+    echo.
+    echo ================================================
+    echo EXPORT PROCESS COMPLETE!
+    echo.
+    echo Your final exported files can be found at:
+    echo %SCRIPT_BASE_DIR%final-export\exported\
+    echo.
+    echo Each character will have a .blend file and optionally a .glb file
+    echo depending on your export options.
+    echo ================================================
+    echo.
 )
 
 goto :eof
@@ -129,6 +211,25 @@ goto :eof
 :process_all_characters
 :: Dynamic approach - process each character from the character_list
 echo Processing characters from list: %character_list%
+if defined ONLY_CHARACTER (
+    echo Only processing character: %ONLY_CHARACTER%
+    echo.
+    
+    :: Verify character exists in the list
+    set "character_found="
+    for %%a in (%character_list%) do (
+        if /i "%%a"=="%ONLY_CHARACTER%" set "character_found=1"
+    )
+    
+    if not defined character_found (
+        echo.
+        echo ERROR: Character "%ONLY_CHARACTER%" not found in the character list!
+        echo Available characters: %character_list%
+        echo.
+        pause
+        exit /b 1
+    )
+)
 echo.
 
 :: First, export all character models if not skipping
@@ -137,8 +238,17 @@ if not defined SKIP_MODELS (
     echo.
     :: Find all characters in the JSON and export their models
     for %%a in (%character_list%) do (
-        :: Find the corresponding DAT file for this character
-        call :find_and_export_character_model "%%a"
+        if defined ONLY_CHARACTER (
+            if /i "%%a"=="%ONLY_CHARACTER%" (
+                :: Find the corresponding DAT file for this character
+                call :find_and_export_character_model "%%a"
+            ) else (
+                echo Skipping model export for %%a ^(only processing %ONLY_CHARACTER%^)
+            )
+        ) else (
+            :: Find the corresponding DAT file for this character
+            call :find_and_export_character_model "%%a"
+        )
     )
     echo.
     echo Model exports completed!
@@ -151,8 +261,17 @@ if not defined SKIP_ANIMATIONS (
     echo.
     :: Find all characters in the JSON and export their animations
     for %%a in (%character_list%) do (
-        :: Find the corresponding animation files for this character
-        call :find_and_export_character_animations "%%a"
+        if defined ONLY_CHARACTER (
+            if /i "%%a"=="%ONLY_CHARACTER%" (
+                :: Find the corresponding animation files for this character
+                call :find_and_export_character_animations "%%a"
+            ) else (
+                echo Skipping animation export for %%a ^(only processing %ONLY_CHARACTER%^)
+            )
+        ) else (
+            :: Find the corresponding animation files for this character
+            call :find_and_export_character_animations "%%a"
+        )
     )
     echo.
     echo Animation exports completed!
@@ -161,6 +280,9 @@ if not defined SKIP_ANIMATIONS (
 
 :: Now do the final export for each character
 echo Now processing final exports for all characters...
+if defined ONLY_CHARACTER (
+    echo Only processing character: %ONLY_CHARACTER%
+)
 echo.
 :: Loop through each character in the comma-separated list
 for %%a in (%character_list%) do (
@@ -177,7 +299,7 @@ echo Finding model file for %char_to_export%...
 set "found_character="
 set "character_dat_file="
 
-for /f "usebackq delims=" %%i in ("%~dp0dat_file_mappings.json") do (
+for /f "usebackq delims=" %%i in ("%SCRIPT_BASE_DIR%dat_file_mappings.json") do (
     set "line=%%i"
     set "line=!line: =!"
     set "line=!line:"=!"
@@ -220,7 +342,7 @@ set "found_character="
 set "character_base_file="
 set "character_animation_file="
 
-for /f "usebackq delims=" %%i in ("%~dp0dat_file_mappings.json") do (
+for /f "usebackq delims=" %%i in ("%SCRIPT_BASE_DIR%dat_file_mappings.json") do (
     set "line=%%i"
     set "line=!line: =!"
     set "line=!line:"=!"
@@ -271,9 +393,10 @@ goto :eof
 set "char_to_check=%~1"
 if defined ONLY_CHARACTER (
     if /i not "%char_to_check%"=="%ONLY_CHARACTER%" (
-        echo Skipping final export for %char_to_check% (only processing %ONLY_CHARACTER%)
+        echo Skipping final export for %char_to_check% ^(only processing %ONLY_CHARACTER%^)
         goto :eof
     )
+)
 )
 echo Processing final export for %char_to_check%...
 call :export_final_model "%char_to_check%"
@@ -325,16 +448,16 @@ if not exist "%full_dat_path%" (
 )
 
 :: Make sure the output directory exists
-set "hsd_export_dir=%~dp0hsd-export\exported\%character_name%\models"
+set "hsd_export_dir=%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models"
 echo Output directory will be: %hsd_export_dir%
 if not exist "%hsd_export_dir%" (
     echo Creating directory structure: %hsd_export_dir%
     md "%hsd_export_dir%" 2>nul
     if not exist "%hsd_export_dir%" (
         echo Failed to create directory. Trying step by step...
-        md "%~dp0hsd-export\exported" 2>nul
-        md "%~dp0hsd-export\exported\%character_name%" 2>nul
-        md "%~dp0hsd-export\exported\%character_name%\models" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models" 2>nul
     )
 )
 
@@ -347,7 +470,7 @@ if exist "%hsd_export_dir%" (
 )
 
 :: Call the HSD export script with corrected parameters
-call "%~dp0hsd-export\app\export.bat" "%full_dat_path%" "%character_name%" "%hsd_export_dir%"
+call "%SCRIPT_BASE_DIR%hsd-export\app\export.bat" "%full_dat_path%" "%character_name%" "%hsd_export_dir%"
 
 if %errorlevel% neq 0 (
     echo ERROR: Failed to export %character_name% with error code %errorlevel%
@@ -383,21 +506,21 @@ if not exist "%full_animation_path%" (
 )
 
 :: Make sure the animation output directory exists
-set "animation_export_dir=%~dp0hsd-export\exported\%character_name%\animations"
+set "animation_export_dir=%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\animations"
 echo Animation output directory will be: %animation_export_dir%
 if not exist "%animation_export_dir%" (
     echo Creating animation directory structure: %animation_export_dir%
     md "%animation_export_dir%" 2>nul
     if not exist "%animation_export_dir%" (
         echo Failed to create directory. Trying step by step...
-        md "%~dp0hsd-export\exported" 2>nul
-        md "%~dp0hsd-export\exported\%character_name%" 2>nul
-        md "%~dp0hsd-export\exported\%character_name%\animations" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%" 2>nul
+        md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\animations" 2>nul
     )
 )
 
 :: Call the HSD animation export script
-call "%~dp0hsd-export\app\export-animations.bat" "%full_base_path%" "%full_animation_path%" "%animation_export_dir%"
+call "%SCRIPT_BASE_DIR%hsd-export\app\export-animations.bat" "%full_base_path%" "%full_animation_path%" "%animation_export_dir%"
 
 if %errorlevel% neq 0 (
     echo ERROR: Failed to export animations for %character_name% with error code %errorlevel%
@@ -413,10 +536,10 @@ set "character_name=%~1"
 echo Processing final export for %character_name%...
 
 :: Create the command with proper path variables
-set "smd_path=%~dp0hsd-export\exported\%character_name%\models\%character_name%.smd"
-set "dae_path=%~dp0hsd-export\exported\%character_name%\models\%character_name%.dae"
-set "anim_path=%~dp0hsd-export\exported\%character_name%\animations"
-set "blend_output=%~dp0final-export\exported\%character_name%.blend"
+set "smd_path=%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models\%character_name%.smd"
+set "dae_path=%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models\%character_name%.dae"
+set "anim_path=%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\animations"
+set "blend_output=%SCRIPT_BASE_DIR%final-export\exported\%character_name%.blend"
 
 :: Check if input files exist
 if not exist "%smd_path%" (
@@ -452,9 +575,9 @@ if not exist "%anim_path%" (
         md "%anim_path%" 2>nul
         if not exist "%anim_path%" (
             echo Failed to create directory. Trying step by step...
-            md "%~dp0hsd-export\exported" 2>nul
-            md "%~dp0hsd-export\exported\%character_name%" 2>nul
-            md "%~dp0hsd-export\exported\%character_name%\animations" 2>nul
+            md "%SCRIPT_BASE_DIR%hsd-export\exported" 2>nul
+            md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%" 2>nul
+            md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\animations" 2>nul
         )
     ) else (
         echo ERROR: Could not find animations directory for %character_name%
@@ -468,54 +591,48 @@ if not exist "%anim_path%" (
 :: Create necessary directories for skipped steps
 if defined SKIP_MODELS (
     echo Creating models directory for skipped step...
-    if not exist "%~dp0hsd-export\exported\%character_name%\models" (
-        md "%~dp0hsd-export\exported\%character_name%\models" 2>nul
-        if not exist "%~dp0hsd-export\exported\%character_name%\models" (
-            md "%~dp0hsd-export\exported" 2>nul
-            md "%~dp0hsd-export\exported\%character_name%" 2>nul
-            md "%~dp0hsd-export\exported\%character_name%\models" 2>nul
+    if not exist "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models" (
+        md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models" 2>nul
+        if not exist "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models" (
+            md "%SCRIPT_BASE_DIR%hsd-export\exported" 2>nul
+            md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%" 2>nul
+            md "%SCRIPT_BASE_DIR%hsd-export\exported\%character_name%\models" 2>nul
         )
     )
 )
 
 :: Create output directory if it doesn't exist
 echo Creating final export directory...
-if not exist "%~dp0final-export\exported" (
-    md "%~dp0final-export\exported" 2>nul
-    if not exist "%~dp0final-export\exported" (
-        md "%~dp0final-export" 2>nul
-        md "%~dp0final-export\exported" 2>nul
+if not exist "%SCRIPT_BASE_DIR%final-export\exported" (
+    md "%SCRIPT_BASE_DIR%final-export\exported" 2>nul
+    if not exist "%SCRIPT_BASE_DIR%final-export\exported" (
+        md "%SCRIPT_BASE_DIR%final-export" 2>nul
+        md "%SCRIPT_BASE_DIR%final-export\exported" 2>nul
     )
 )
 
 :: Run the final export command
-echo Running final export command:
-echo call "%~dp0final-export\app\smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
-
-:: Store current directory and change to script directory
-set "original_dir=%cd%"
-cd /d "%~dp0final-export\app"
-call "smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
-set "export_result=%errorlevel%"
-cd /d "%original_dir%"
-
-if %export_result% neq 0 (
-    echo ERROR: Failed final export for %character_name% with error code %export_result%
+if defined BLEND_ONLY (
+    echo Running final export command ^(blend-only mode^):
+    echo call "%SCRIPT_BASE_DIR%final-export\app\smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --batch
+    
+    :: Store current directory and change to script directory
+    set "original_dir=%cd%"
+    cd /d "%SCRIPT_BASE_DIR%final-export\app"
+    call "smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --batch
+    set "export_result=%errorlevel%"
+    cd /d "%original_dir%"
 ) else (
-    echo Successfully completed final export for %character_name%!
+    echo Running final export command:
+    echo call "%SCRIPT_BASE_DIR%final-export\app\smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
+    
+    :: Store current directory and change to script directory
+    set "original_dir=%cd%"
+    cd /d "%SCRIPT_BASE_DIR%final-export\app"
+    call "smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
+    set "export_result=%errorlevel%"
+    cd /d "%original_dir%"
 )
-
-echo.
-goto :eof
-echo Running final export command:
-echo call "%~dp0final-export\app\smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
-
-:: Store current directory and change to script directory
-set "original_dir=%cd%"
-cd /d "%~dp0final-export\app"
-call "smd_anim_batch.bat" "%smd_path%" "%dae_path%" "%anim_path%" "%blend_output%" --glb --batch
-set "export_result=%errorlevel%"
-cd /d "%original_dir%"
 
 if %export_result% neq 0 (
     echo ERROR: Failed final export for %character_name% with error code %export_result%

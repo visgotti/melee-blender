@@ -13,4 +13,10 @@ Script works by just calling a bunch of shitty vibe coded bat files and python s
   - exports blend project to glb format (works well with godot)
 
 
-Some characters are broken and the script will not even try. They're in broken_characters.json. If you want to update the dat_file_mappings.json it's important to keep the json structure spaced/formatted exactly the same. The .bat file parses it in a super janky way that was vibe coded and I don't care enough to fix it since it works and these values should be static anyway. 
+You can also call the bat with some args 
+
+// runs only on single character (look at dat_file_mappings.json to get valid character names)
+./DRAG_ISO_HERE.bat ./path/to/iso --character Mario
+
+// skips glb output
+./DRAG_ISO_HERE.bat ./path/to/iso --blend-only 

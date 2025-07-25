@@ -316,16 +316,9 @@ REM Ask if user wants to open the result (skip when running in batch mode)
 if "%~6"=="--batch" (
     echo Skipping Blender open prompt since running in batch mode...
 ) else (
-    set /p "OPEN_RESULT=Would you like to open the result in Blender? (y/n): "
-    if /i "%OPEN_RESULT%"=="y" (
-        echo Opening %OUTPUT_FILE% in Blender...
-        start "" "%BLENDER_CMD%" "%OUTPUT_FILE%"
-    ) else (
-        echo.
-        echo You can open %OUTPUT_FILE% in Blender manually when ready.
-    )
+    echo.
+    echo You can open %OUTPUT_FILE% in Blender manually when ready.
 )
 
 echo.
 echo Process completed successfully!
-if not "%~6"=="--batch" pause
