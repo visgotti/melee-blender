@@ -1,0 +1,108 @@
+﻿using System;
+using System.IO;
+using System.Threading;
+using System.Windows.Forms;
+using mexTool.Core;
+
+namespace mexTool
+{
+    static class Program
+    {        /// <summary>
+        /// The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main(string[] args)
+        {
+            // Check for CLI mode - version info
+            if (args.Length > 0 && args[0] == "--version")
+            {
+                Console.WriteLine($"mexTool CLI v1.0");
+                Console.WriteLine($"Built with command line ISO export capability");
+                return;
+            }
+            
+            // Check for CLI mode - extract ISO to file system
+            if (args.Length >= 2 && args[0] == "--export-iso")
+            {
+                string isoPath = args[1];
+                string exportDir = args.Length >= 3 ? args[2] : Path.Combine(Path.GetDirectoryName(isoPath), "exported");
+                
+                Console.WriteLine($"Opening ISO: {isoPath}");
+                Console.WriteLine($"Exporting to: {exportDir}");
+                
+                ExportIsoAsFileSystem(isoPath, exportDir);
+                return;
+            }
+            
+            bool enableDpi = false;
+
+            foreach (var v in args)
+            {
+                if (v == "-dpi")
+                    enableDpi = true;
+            }
+
+            if (enableDpi && Environment.OSVersion.Version.Major >= 6)
+                SetProcessDPIAware();
+
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            ApplicationSettings.Init();
+            Application.Run(new MxDtWindow());
+        }        /// <summary>
+        /// Export ISO contents to a file system directory
+        /// </summary>
+        static void ExportIsoAsFileSystem(string isoPath, string exportDir)
+        {
+            try
+            {
+                if (!File.Exists(isoPath))
+                {
+                    Console.WriteLine($"Error: ISO file not found at {isoPath}");
+                    return;
+                }
+
+                // Ensure export directory exists
+                Directory.CreateDirectory(exportDir);
+
+                Console.WriteLine("Initializing MEX from ISO...");
+                if (!Core.MEX.InitFromISO(isoPath))
+                {
+                    Console.WriteLine("Failed to open ISO.");
+                    return;
+                }
+
+                Console.WriteLine("Getting file list...");
+                var files = Core.MEX.ImageResource.GetAllFiles();
+                Console.WriteLine($"Found {files.Length} files to export");
+
+                int count = 0;
+                foreach (var file in files)
+                {
+                    var outPath = Path.Combine(exportDir, file);
+                    Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+                    
+                    Core.MEX.ImageResource.DumpFileFromISO(file, outPath);
+                    
+                    count++;
+                    if (count % 100 == 0 || count == files.Length)
+                    {
+                        Console.WriteLine($"Exported {count}/{files.Length} files");
+                    }
+                }
+
+                Console.WriteLine("Export complete.");
+                Core.MEX.Close();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error during export: {ex.Message}");
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
+    }
+}
