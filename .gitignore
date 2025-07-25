@@ -1,0 +1,17 @@
+melee.iso
+
+**/exported/**
+
+**/*.blend
+**/*.gltf
+**/*.glb
+**/*.dat
+**/*.iso
+**/*.blend1
+**/*.mth
+**/*.hps
+
+# Large directories
+iso-export/exported/
+final-export/app/--glb
+hsd-export/app/temp_output.txt

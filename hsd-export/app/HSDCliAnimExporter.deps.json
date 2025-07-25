@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "HSDCliAnimExporter/1.0.0": {
+        "dependencies": {
+          "HSDRaw": "1.0.0"
+        },
+        "runtime": {
+          "HSDCliAnimExporter.dll": {}
+        }
+      },
+      "HSDRaw/1.0.0": {
+        "runtime": {
+          "HSDRaw.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HSDCliAnimExporter/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "HSDRaw/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

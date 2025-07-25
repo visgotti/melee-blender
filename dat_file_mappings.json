@@ -1,0 +1,367 @@
+[
+  {
+    "character": "Kirby", 
+    "baseFile": "PlKb.dat", 
+    "baseOutfit": "PlKbNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlKbNr.dat" },
+      { "name": "yellow", "file": "PlKbYe.dat" },
+      { "name": "blue", "file": "PlKbBu.dat" },
+      { "name": "red", "file": "PlKbRe.dat" },
+      { "name": "green", "file": "PlKbGr.dat" },
+      { "name": "white", "file": "PlKbWh.dat" }
+    ], 
+    "animationFile": "PlKbAJ.dat", 
+    "extraFiles": ["PlKbDViWaitAJ.dat", "PlKbNrCpDk.dat", "PlKbNrCpFc.dat", "PlKbNrCpGw.dat", "PlKbNrCpMt.dat", "PlKbNrCpPr.dat", "PlKbYeCpDk.dat", "PlKbYeCpFc.dat", "PlKbYeCpMt.dat", "PlKbYeCpPr.dat", "PlKbReCpDk.dat", "PlKbReCpFc.dat", "PlKbReCpMt.dat", "PlKbReCpPr.dat", "PlKbBuCpDk.dat", "PlKbBuCpFc.dat", "PlKbBuCpMt.dat", "PlKbBuCpPr.dat", "PlKbGrCpDk.dat", "PlKbGrCpFc.dat", "PlKbGrCpMt.dat", "PlKbGrCpPr.dat", "PlKbWhCpDk.dat", "PlKbWhCpFc.dat", "PlKbWhCpMt.dat", "PlKbWhCpPr.dat", "PlKbCpCa.dat", "PlKbCpCl.dat", "PlKbCpDk.dat", "PlKbCpDr.dat", "PlKbCpFc.dat",  "PlKbCpFe.dat", "PlKbCpFx.dat", "PlKbCpGn.dat", "PlKbCpGw.dat", "PlKbCpKp.dat",  "PlKbCpLg.dat", "PlKbCpLk.dat", "PlKbCpMr.dat", "PlKbCpMs.dat", "PlKbCpMt.dat",  "PlKbCpNs.dat", "PlKbCpPc.dat", "PlKbCpPe.dat", "PlKbCpPk.dat", "PlKbCpPp.dat",  "PlKbCpPr.dat", "PlKbCpSk.dat", "PlKbCpSs.dat", "PlKbCpYs.dat", "PlKbCpZd.dat"]
+  },
+  { 
+    "character": "DonkeyKong", 
+    "baseFile": "PlDk.dat", 
+    "baseOutfit": "PlDkNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlDkNr.dat" },
+      { "name": "black", "file": "PlDkBk.dat" },
+      { "name": "red", "file": "PlDkRe.dat" },
+      { "name": "blue", "file": "PlDkBu.dat" },
+      { "name": "green", "file": "PlDkGr.dat" }
+    ],
+    "animationFile": "PlDkAJ.dat", 
+    "extraFiles": ["PlDkDViWaitAJ.dat"] 
+  },
+  {
+    "character": "Pichu", 
+    "baseFile": "PlPc.dat", 
+    "baseOutfit": "PlPcNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlPcNr.dat" },
+      { "name": "red", "file": "PlPcRe.dat" },
+      { "name": "blue", "file": "PlPcBu.dat" },
+      { "name": "green", "file": "PlPcGr.dat" }
+    ], 
+    "animationFile": "PlPcAJ.dat", 
+    "extraFiles": ["PlPcDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Jigglypuff", 
+    "baseFile": "PlPr.dat", 
+    "baseOutfit": "PlPrNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlPrNr.dat" },
+      { "name": "red", "file": "PlPrRe.dat" },
+      { "name": "blue", "file": "PlPrBu.dat" },
+      { "name": "headband", "file": "PlPrGr.dat" },
+      { "name": "crown", "file": "PlPrYe.dat" }
+    ], 
+    "animationFile": "PlPrAJ.dat", 
+    "extraFiles": ["PlPrDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "YoungLink", 
+    "baseFile": "PlCl.dat", 
+    "baseOutfit": "PlClNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlClNr.dat" },
+      { "name": "red", "file": "PlClRe.dat" },
+      { "name": "blue", "file": "PlClBu.dat" },
+      { "name": "white", "file": "PlClWh.dat" },
+      { "name": "black", "file": "PlClBk.dat" }
+    ], 
+    "animationFile": "PlClAJ.dat", 
+    "extraFiles": ["PlClDViWaitAJ.dat"] 
+  },
+  {
+    "character": "Popo", 
+    "baseFile": "PlPp.dat", 
+    "baseOutfit": "PlPpNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlPpNr.dat" },
+      { "name": "green", "file": "PlPpGr.dat" },
+      { "name": "orange", "file": "PlPpOr.dat" },
+      { "name": "red", "file": "PlPpRe.dat" }
+    ], 
+    "animationFile": "PlPpAJ.dat", 
+    "extraFiles": ["PlPpDViWaitAJ.dat"] 
+  },
+  {
+    "character": "Nana", 
+    "baseFile": "PlNn.dat", 
+    "baseOutfit": "PlNnNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlNnNr.dat" },
+      { "name": "green", "file": "PlNnGr.dat" },
+      { "name": "orange", "file": "PlNnOr.dat" },
+      { "name": "red", "file": "PlNnRe.dat" }
+    ], 
+    "animationFile": "PlNnAJ.dat", 
+    "extraFiles": ["PlNnDViWaitAJ.dat"] 
+  },
+  {
+    "character": "Bowser",
+    "baseFile": "PlKp.dat",
+    "baseOutfit": "PlKpNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlKpNr.dat" }
+    ],
+    "animationFile": "PlKpAJ.dat", 
+    "extraFiles": ["PlKpDViWaitAJ.dat"] 
+  },
+  {
+    "character": "CaptainFalcon", 
+    "baseFile": "PlCa.dat", 
+    "baseOutfit": "PlCaNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlCaNr.dat" },
+      { "name": "black", "file": "PlCaGy.dat" },
+      { "name": "red", "file": "PlCaRe.dat" },
+      { "name": "white", "file": "PlCaWh.dat" },
+      { "name": "green", "file": "PlCaGr.dat" },
+      { "name": "blue", "file": "PlCaBu.dat" }
+    ], 
+    "animationFile": "PlCaAJ.dat", 
+    "extraFiles": ["PlCaDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Fox", 
+    "baseFile": "PlFx.dat", 
+    "baseOutfit": "PlFxNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlFxNr.dat" },
+      { "name": "red", "file": "PlFxRe.dat" },
+      { "name": "blue", "file": "PlFxBu.dat" },
+      { "name": "green", "file": "PlFxGr.dat" }
+    ], 
+    "animationFile": "PlFxAJ.dat", 
+    "extraFiles": ["PlFxDViWaitAJ.dat", "PlFxLa.dat", "PlFxOr.dat"] 
+  },
+  { 
+    "character": "MrGameAndWatch",
+    "baseFile": "PlGw.dat", 
+    "baseOutfit": "PlGwNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlGwNr.dat" }
+    ], 
+    "animationFile": "PlGwAJ.dat", 
+    "extraFiles": ["PlGwDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Link", 
+    "baseFile": "PlLk.dat", 
+    "baseOutfit": "PlLkNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlLkNr.dat" },
+      { "name": "red", "file": "PlLkRe.dat" },
+      { "name": "blue", "file": "PlLkBu.dat" },
+      { "name": "black", "file": "PlLkBk.dat" },
+      { "name": "white", "file": "PlLkWh.dat" }
+    ], 
+    "animationFile": "PlLkAJ.dat", 
+    "extraFiles": ["PlLkDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Luigi", 
+    "baseFile": "PlLg.dat", 
+    "baseOutfit": "PlLgNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlLgNr.dat" },
+      { "name": "white", "file": "PlLgWh.dat" },
+      { "name": "blue", "file": "PlLgBu.dat" },
+      { "name": "pink", "file": "PlLgPi.dat" },
+      { "name": "aqua", "file": "PlLgAq.dat" }
+    ], 
+    "animationFile": "PlLgAJ.dat", 
+    "extraFiles": ["PlLgDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Mario", 
+    "baseFile": "PlMr.dat", 
+    "baseOutfit": "PlMrNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlMrNr.dat" },
+      { "name": "yellow", "file": "PlMrYe.dat" },
+      { "name": "black", "file": "PlMrBk.dat" },
+      { "name": "blue", "file": "PlMrBu.dat" },
+      { "name": "green", "file": "PlMrGr.dat" }
+    ], 
+    "animationFile": "PlMrAJ.dat", 
+    "extraFiles": ["PlMrDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Marth", 
+    "baseFile": "PlMs.dat", 
+    "baseOutfit": "PlMsNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlMsNr.dat" },
+      { "name": "red", "file": "PlMsRe.dat" },
+      { "name": "green", "file": "PlMsGr.dat" },
+      { "name": "black", "file": "PlMsBk.dat" },
+      { "name": "white", "file": "PlMsWh.dat" }
+    ], 
+    "animationFile": "PlMsAJ.dat", 
+    "extraFiles": ["PlMsDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Mewtwo", 
+    "baseFile": "PlMt.dat", 
+    "baseOutfit": "PlMtNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlMtNr.dat" },
+      { "name": "red", "file": "PlMtRe.dat" },
+      { "name": "blue", "file": "PlMtBu.dat" },
+      { "name": "green", "file": "PlMtGr.dat" }
+    ], 
+    "animationFile": "PlMtAJ.dat", 
+    "extraFiles": ["PlMtDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Ness", 
+    "baseFile": "PlNs.dat", 
+    "baseOutfit": "PlNsNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlNsNr.dat" },
+      { "name": "yellow", "file": "PlNsYe.dat" },
+      { "name": "blue", "file": "PlNsBu.dat" },
+      { "name": "green", "file": "PlNsGr.dat" }
+    ], 
+    "animationFile": "PlNsAJ.dat", 
+    "extraFiles": ["PlNsDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Peach", 
+    "baseFile": "PlPe.dat", 
+    "baseOutfit": "PlPeNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlPeNr.dat" },
+      { "name": "daisy", "file": "PlPeYe.dat" },
+      { "name": "white", "file": "PlPeWh.dat" },
+      { "name": "blue", "file": "PlPeBu.dat" },
+      { "name": "green", "file": "PlPeGr.dat" }
+    ], 
+    "animationFile": "PlPeAJ.dat", 
+    "extraFiles": ["PlPeDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Pikachu", 
+    "baseFile": "PlPk.dat", 
+    "baseOutfit": "PlPkNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlPkNr.dat" },
+      { "name": "red", "file": "PlPkRe.dat" },
+      { "name": "party hat", "file": "PlPkBu.dat" },
+      { "name": "green", "file": "PlPkGr.dat" }
+    ], 
+    "animationFile": "PlPkAJ.dat", 
+    "extraFiles": ["PlPkDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Samus", 
+    "baseFile": "PlSs.dat", 
+    "baseOutfit": "PlSsNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlSsNr.dat" },
+      { "name": "pink", "file": "PlSsPi.dat" },
+      { "name": "black", "file": "PlSsBk.dat" },
+      { "name": "green", "file": "PlSsGr.dat" },
+      { "name": "purple", "file": "PlSsLa.dat" }
+    ], 
+    "animationFile": "PlSsAJ.dat", 
+    "extraFiles": ["PlSsDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Yoshi", 
+    "baseFile": "PlYs.dat", 
+    "baseOutfit": "PlYsNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlYsNr.dat" },
+      { "name": "red", "file": "PlYsRe.dat" },
+      { "name": "blue", "file": "PlYsBu.dat" },
+      { "name": "yellow", "file": "PlYsYe.dat" },
+      { "name": "pink", "file": "PlYsPi.dat" },
+      { "name": "cyan", "file": "PlYsAq.dat" }
+    ], 
+    "animationFile": "PlYsAJ.dat", 
+    "extraFiles": ["PlYsDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Zelda", 
+    "baseFile": "PlZd.dat", 
+    "baseOutfit": "PlZdNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlZdNr.dat" },
+      { "name": "red", "file": "PlZdRe.dat" },
+      { "name": "blue", "file": "PlZdBu.dat" },
+      { "name": "green", "file": "PlZdGr.dat" },
+      { "name": "white", "file": "PlZdWh.dat" }
+    ], 
+    "animationFile": "PlZdAJ.dat", 
+    "extraFiles": ["PlZdDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Sheik", 
+    "baseFile": "PlSk.dat", 
+    "baseOutfit": "PlSkNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlSkNr.dat" },
+      { "name": "red", "file": "PlSkRe.dat" },
+      { "name": "blue", "file": "PlSkBu.dat" },
+      { "name": "green", "file": "PlSkGr.dat" },
+      { "name": "white", "file": "PlSkWh.dat" }
+    ], 
+    "animationFile": "PlSkAJ.dat", 
+    "extraFiles": ["PlSkDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Falco", 
+    "baseFile": "PlFc.dat", 
+    "baseOutfit": "PlFcNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlFcNr.dat" },
+      { "name": "red", "file": "PlFcRe.dat" },
+      { "name": "blue", "file": "PlFcBu.dat" },
+      { "name": "green", "file": "PlFcGr.dat" }
+    ], 
+    "animationFile": "PlFcAJ.dat", 
+    "extraFiles": ["PlFcDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "DrMario", 
+    "baseFile": "PlDr.dat", 
+    "baseOutfit": "PlDrNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlDrNr.dat" },
+      { "name": "red", "file": "PlDrRe.dat" },
+      { "name": "blue", "file": "PlDrBu.dat" },
+      { "name": "green", "file": "PlDrGr.dat" },
+      { "name": "black", "file": "PlDrBk.dat" }
+    ], 
+    "animationFile": "PlDrAJ.dat", 
+    "extraFiles": ["PlDrDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Roy", 
+    "baseFile": "PlFe.dat", 
+    "baseOutfit": "PlFeNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlFeNr.dat" },
+      { "name": "red", "file": "PlFeRe.dat" },
+      { "name": "blue", "file": "PlFeBu.dat" },
+      { "name": "green", "file": "PlFeGr.dat" },
+      { "name": "yellow", "file": "PlFeYe.dat" }
+    ], 
+    "animationFile": "PlFeAJ.dat", 
+    "extraFiles": ["PlFeDViWaitAJ.dat"] 
+  },
+  { 
+    "character": "Ganondorf", 
+    "baseFile": "PlGn.dat", 
+    "baseOutfit": "PlGnNr.dat",
+    "outfits": [
+      { "name": "neutral", "file": "PlGnNr.dat" },
+      { "name": "red", "file": "PlGnRe.dat" },
+      { "name": "blue", "file": "PlGnBu.dat" },
+      { "name": "green", "file": "PlGnGr.dat" },
+      { "name": "purple", "file": "PlGnLa.dat" }
+    ], 
+    "animationFile": "PlGnAJ.dat", 
+    "extraFiles": ["PlGnDViWaitAJ.dat"] 
+  }
+]
