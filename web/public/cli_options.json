@@ -1,0 +1,46 @@
+{
+  "version": "2026-02-03-v1",
+  "options": [
+    {
+      "key": "skipAnimations",
+      "label": "Skip animations",
+      "defaultCli": false,
+      "defaultWeb": false,
+      "supportedInWeb": true
+    },
+    {
+      "key": "skipModels",
+      "label": "Skip models",
+      "defaultCli": false,
+      "defaultWeb": false,
+      "supportedInWeb": false,
+      "lockedValue": false,
+      "help": "Browser mode requires models."
+    },
+    {
+      "key": "blendOnly",
+      "label": "Blend only",
+      "defaultCli": false,
+      "defaultWeb": false,
+      "supportedInWeb": false,
+      "lockedValue": false,
+      "help": "Browser mode does not support blend-only."
+    },
+    {
+      "key": "noBlender",
+      "label": "No Blender (pure Python)",
+      "defaultCli": false,
+      "defaultWeb": true,
+      "supportedInWeb": true,
+      "lockedValue": true,
+      "help": "Browser always runs without Blender."
+    },
+    {
+      "key": "force",
+      "label": "Force re-extract",
+      "defaultCli": false,
+      "defaultWeb": false,
+      "supportedInWeb": true
+    }
+  ]
+}

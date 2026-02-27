@@ -1,0 +1,29 @@
+#!/bin/bash
+#
+# macOS Droplet - Handles drag-and-drop of ISO files
+#
+# This script is called when you drag an ISO file onto the app icon
+
+# Get the directory where this app is located
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$(dirname "$(dirname "$APP_DIR")")")"
+SCRIPT_PATH="${REPO_DIR}/DRAG_ISO_HERE_LINUX_OR_MAC.sh"
+
+# Check if called with Open Document event (drag-and-drop)
+if [ "$#" -eq 0 ]; then
+    # No arguments - show instructions in Terminal
+    osascript -e 'tell application "Terminal"
+        activate
+        do script "echo \"Drag an ISO file onto the DRAG_ISO_HERE app icon to start.\"; echo \"\"; echo \"Or run from terminal:\"; echo \"  cd '"$REPO_DIR"'\"; echo \"  ./DRAG_ISO_HERE_LINUX_OR_MAC.sh /path/to/melee.iso\"; echo \"\""
+    end tell'
+    exit 0
+fi
+
+# Process each dropped file
+for iso_path in "$@"; do
+    # Run in a new Terminal window so user can see output
+    osascript -e 'tell application "Terminal"
+        activate
+        do script "cd \"'"$REPO_DIR"'\" && ./DRAG_ISO_HERE_LINUX_OR_MAC.sh \"'"$iso_path"'\""
+    end tell'
+done
